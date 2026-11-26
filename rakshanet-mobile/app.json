@@ -1,0 +1,94 @@
+{
+  "expo": {
+    "name": "RakshaNet",
+    "slug": "rakshanet-safety",
+    "version": "2.2.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "scheme": "rakshanet",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rakshanet.safety",
+      "buildNumber": "102",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "location",
+          "audio",
+          "fetch",
+          "remote-notification"
+        ],
+        "NSLocationWhenInUseUsageDescription": "RakshaNet requires precise location to guide emergency responders (112) and alert trusted family during active incidents.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "RakshaNet requires continuous background location monitoring exclusively while an emergency SOS or transit journey mode is active.",
+        "NSCameraUsageDescription": "RakshaNet captures secure photographic and video evidence during emergency threats upon user trigger.",
+        "NSMicrophoneUsageDescription": "RakshaNet records ambient audio evidence strictly during an active emergency SOS session.",
+        "NSBluetoothAlwaysUsageDescription": "RakshaNet connects to bonded wearables to enable physical hardware emergency SOS triggers.",
+        "NSBluetoothPeripheralUsageDescription": "RakshaNet pairs with smartwatches for covert SOS activation."
+      }
+    },
+    "android": {
+      "package": "com.rakshanet.safety",
+      "versionCode": 102,
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "FOREGROUND_SERVICE_MICROPHONE",
+        "POST_NOTIFICATIONS",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "VIBRATE",
+        "WAKE_LOCK",
+        "CALL_PHONE",
+        "SEND_SMS",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "RECEIVE_BOOT_COMPLETED",
+        "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "rakshanet",
+              "host": "sos"
+            },
+            {
+              "scheme": "rakshanet",
+              "host": "journey"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow RakshaNet to preserve your safety with continuous tracking during SOS and journeys.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow RakshaNet to record emergency video evidence."
+        }
+      ],
+      "expo-audio"
+    ]
+  }
+}
