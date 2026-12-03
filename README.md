@@ -1,4 +1,4 @@
-# RakshaNet: Women Safety Application
+# RakshaNet: Women Safety Application:
 
 RakshaNet is a comprehensive, premium-designed web application focused on women's safety. It combines real-time P2P mesh network relays, AI-powered situational analysis, local Leaflet mapping, evidence logging, and offline synchronization powered by a Firebase backend.
 
